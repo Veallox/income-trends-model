@@ -37,26 +37,26 @@ if st.sidebar.button("Fetch and Analyze Real-Time Data"):
             col1, col2, col3 = st.columns(3)
             col1.metric("Total Jobs Analyzed", len(df))
             col2.metric("Top Trend", df["trend_category"].mode()[0])
-            col3.metric("Avg Salary (Min)", f"${df["salary_min"].mean():,.0f}")
+            col3.metric("Avg Salary (Min)", f"${df['salary_min'].mean():,.0f}")
 
             # Visualizations
             st.subheader("📊 Trend Distribution")
-            fig_pie = px.pie(df, names=\'trend_category\', title=\'Distribution of Emerging Job Categories\', hole=0.3)
+            fig_pie = px.pie(df, names='trend_category', title='Distribution of Emerging Job Categories', hole=0.3)
             st.plotly_chart(fig_pie, use_container_width=True)
 
             st.subheader("💰 Salary by Trend Category")
-            fig_bar = px.bar(df, x=\'trend_category\', y=\'salary_min\', color=\'trend_category\', 
-                             title=\'Minimum Salary by Trend\', hover_data=["title", "company"])
+            fig_bar = px.bar(df, x='trend_category', y='salary_min', color='trend_category', 
+                             title='Minimum Salary by Trend', hover_data=["title", "company"])
             st.plotly_chart(fig_bar, use_container_width=True)
 
             # Job Listings with Links
             st.subheader("🔗 Real-Time Job Opportunities")
             for idx, row in df.iterrows():
-                with st.expander(f"{row[\'title\']} at {row[\'company\']} ({row[\'trend_category\']})"):
-                    st.write(f"**Location:** {row[\'location\']}")
-                    st.write(f"**Salary (Min):** ${row[\'salary_min\']:,}")
-                    st.write(f"**Description:** {row[\'description\']}")
-                    st.markdown(f"[View Job Listing]({row[\'link\']})")
+                with st.expander(f"{row['title']} at {row['company']} ({row['trend_category']})"):
+                    st.write(f"**Location:** {row['location']}")
+                    st.write(f"**Salary (Min):** ${row['salary_min']:,}")
+                    st.write(f"**Description:** {row['description']}")
+                    st.markdown(f"[View Job Listing]({row['link']})")
         else:
             st.error("No data found for the given keyword.")
 
